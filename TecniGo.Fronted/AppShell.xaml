@@ -1,0 +1,4 @@
+<Shell
+    x:Class="TecniGo.Fronted.AppShell"
+    Title="TecniGo">
+</Shell>

@@ -1,0 +1,68 @@
+# Artefactos de compilación y pruebas de .NET
+**/bin/
+**/obj/
+**/TestResults/
+**/artifacts/
+**/coverage/
+*.trx
+*.coverage
+*.coveragexml
+*.pdb
+*.mdb
+
+# Estado local de IDE y archivos por usuario
+.vs/
+.idea/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.csproj.user
+
+# Paquetes compilados
+*.nupkg
+*.snupkg
+*.apk
+*.aab
+*.ipa
+*.app/
+*.appx
+*.appxbundle
+*.msix
+*.msixbundle
+*.xcarchive/
+*.dSYM/
+
+# Certificados y claves locales de firma
+*.pfx
+*.p12
+*.keystore
+*.jks
+*.mobileprovision
+*.key
+*.pem
+
+# Configuración local y secretos
+.env
+.env.*
+!.env.example
+!.env.template
+appsettings.Local.json
+appsettings.*.local.json
+secrets.json
+
+# Bases de datos y registros locales
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.log
+.tools/
+
+# Archivos temporales del sistema operativo
+.DS_Store
+Thumbs.db
+Desktop.ini
+**/xcuserdata/
+*.xcuserstate

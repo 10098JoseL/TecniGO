@@ -1,0 +1,10 @@
+@TecniGo.Api_HostAddress = http://localhost:5283
+
+GET {{TecniGo.Api_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+GET {{TecniGo.Api_HostAddress}}/health
+Accept: application/json
+
+###
