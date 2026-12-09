@@ -1,4 +1,6 @@
 using Microsoft.Extensions.Logging;
+using TecniGo.Fronted.Features.ClientDashboard.ViewModels;
+using TecniGo.Fronted.Features.ClientDashboard.Views;
 using TecniGo.Fronted.Features.Welcome.ViewModels;
 using TecniGo.Fronted.Features.Welcome.Views;
 using TecniGo.Fronted.Services.Presentation;
@@ -16,12 +18,17 @@ public static class MauiProgram
         builder
             .UseMauiApp<App>()
             .UseMPowerKitLottie()
-            .UseFluentIconsFilled();
+            .UseFluentIconsFilled()
+            .UseFluentIconsRegular();
 
         // Dependency Injection
         builder.Services.AddTransient<AppShell>();
         builder.Services.AddTransient<WelcomePage>();
         builder.Services.AddTransient<WelcomeViewModel>();
+        builder.Services.AddTransient<ProfileSelectionPage>();
+        builder.Services.AddTransient<ProfileSelectionViewModel>();
+        builder.Services.AddTransient<ClientDashboardPage>();
+        builder.Services.AddTransient<ClientDashboardViewModel>();
 
         builder.Services.AddSingleton<
             IUserDialogService,

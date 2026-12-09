@@ -1,4 +1,73 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<svg width="456" height="456" viewBox="0 0 456 456" version="1.1" xmlns="http://www.w3.org/2000/svg">
-    <rect x="0" y="0" width="456" height="456" fill="#512BD4" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
+  <defs>
+    
+    <linearGradient id="bgMain" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3B82F6" />
+      <stop offset="55%" stop-color="#2563EB" />
+      <stop offset="100%" stop-color="#172554" />
+    </linearGradient>
+    
+    <linearGradient id="shirtGrad" x1="180" y1="300" x2="330" y2="430" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2563EB" />
+      <stop offset="100%" stop-color="#1D4ED8" />
+    </linearGradient>
+    
+    <clipPath id="avatarClip">
+      <circle cx="256" cy="242" r="118" />
+    </clipPath>
+  </defs>
+
+  
+  <rect width="512" height="512" rx="115" fill="url(#bgMain)" />
+
+  
+  <circle cx="256" cy="242" r="185" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="4" />
+  <circle cx="256" cy="242" r="225" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="4" />
+
+  
+  <path d="M256 84C168.74 84 98 153.45 98 239.13C98 345.05 256 452 256 452C256 452 414 345.05 414 239.13C414 153.45 343.26 84 256 84Z" fill="#FFFFFF" />
+
+  
+  <circle cx="256" cy="242" r="118" fill="#EFF6FF" />
+
+  
+  <g clip-path="url(#avatarClip)">
+    
+    <path d="M150 365C150 318 195 292 256 292C317 292 362 318 362 365V380H150V365Z" fill="url(#shirtGrad)" />
+    
+    <path d="M228 292L256 324L284 292H228Z" fill="#FFFFFF" />
+    
+    <rect x="238" y="258" width="36" height="42" rx="16" fill="#FDBA74" />
+    
+    
+    <rect x="206" y="176" width="100" height="106" rx="48" fill="#FED7AA" />
+    
+    
+    <circle cx="236" cy="224" r="5.5" fill="#172554" />
+    <circle cx="276" cy="224" r="5.5" fill="#172554" />
+    
+    <circle cx="238" cy="222" r="2" fill="#FFFFFF" />
+    <circle cx="278" cy="222" r="2" fill="#FFFFFF" />
+    
+    <path d="M242 246C247 253 265 253 270 246" stroke="#172554" stroke-width="4.5" stroke-linecap="round" />
+
+    
+    <path d="M202 196C202 162 226 142 256 142C286 142 310 162 310 196H202Z" fill="#172554" />
+    
+    <path d="M196 194H318C324 194 328 199 326 204H196V194Z" fill="#2563EB" />
+    
+    <circle cx="256" cy="170" r="11" fill="#FFFFFF" />
+    <path d="M257 163L251 171H256L255 177L261 169H256L257 163Z" fill="#2563EB" />
+  </g>
+
+  
+  <circle cx="256" cy="242" r="118" stroke="#DBEAFE" stroke-width="5" />
+
+  
+  <circle cx="146" cy="316" r="36" fill="#172554" stroke="#FFFFFF" stroke-width="6" />
+  <path d="M156 303C152 299 145 299 141 303C138 306 137 310 139 314L130 323C128 325 128 328 130 330C132 332 135 332 137 330L146 321C150 323 154 322 157 319C161 315 161 308 157 304L152 309L148 305L156 303Z" fill="#FFFFFF" />
+
+  
+  <circle cx="366" cy="144" r="34" fill="#16A34A" stroke="#FFFFFF" stroke-width="8" />
+  <path d="M353 144L362 153L380 135" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
 </svg>

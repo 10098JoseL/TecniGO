@@ -1,15 +1,16 @@
-<?xml version="1.0" encoding="utf-8" ?>
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:icons="clr-namespace:IconFont.Maui.FluentIcons;assembly=IconFont.Maui.FluentIcons"
+<ContentPage xmlns:icons="clr-namespace:IconFont.Maui.FluentIcons;assembly=IconFont.Maui.FluentIcons"
+             xmlns:lottie="clr-namespace:MPowerKit.Lottie;assembly=MPowerKit.Lottie"
              x:Class="TecniGo.Fronted.Features.Welcome.Views.WelcomePage"
              Title="TecniGo"
              Shell.NavBarIsVisible="False">
 
     <ContentPage.Background>
-        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-            <GradientStop Color="#EFF6FF" Offset="0.0" />
-            <GradientStop Color="#FFFFFF" Offset="0.58" />
+        <LinearGradientBrush StartPoint="0,0"
+                             EndPoint="0,1">
+            <GradientStop Color="#EFF6FF"
+                          Offset="0.0"/>
+            <GradientStop Color="#FFFFFF"
+                          Offset="0.58"/>
         </LinearGradientBrush>
     </ContentPage.Background>
 
@@ -35,7 +36,7 @@
                         <FontImageSource Glyph="{x:Static icons:FluentIconsFilled.Flash24}"
                                          FontFamily="{x:Static icons:FluentIconsFilled.FontFamily}"
                                          Size="22"
-                                         Color="#FFFFFF" />
+                                         Color="#FFFFFF"/>
                     </Image.Source>
                 </Image>
             </Border>
@@ -46,9 +47,9 @@
                 <Label.FormattedText>
                     <FormattedString>
                         <Span Text="Tecni"
-                              TextColor="#10245C" />
+                              TextColor="#10245C"/>
                         <Span Text="Go"
-                              TextColor="#155EEF" />
+                              TextColor="#155EEF"/>
                     </FormattedString>
                 </Label.FormattedText>
             </Label>
@@ -63,7 +64,7 @@
                        FontSize="11"
                        FontAttributes="Bold"
                        TextColor="#155EEF"
-                       VerticalOptions="Center" />
+                       VerticalOptions="Center"/>
             </Border>
         </Grid>
 
@@ -71,11 +72,13 @@
                     VerticalScrollBarVisibility="Never">
             <VerticalStackLayout Spacing="14"
                                  Padding="0,24,0,16">
-                <ContentView x:Name="SupportAnimationHost"
-                             WidthRequest="300"
-                             HeightRequest="228"
-                             HorizontalOptions="Center"
-                             SemanticProperties.Description="Ilustración animada de un técnico brindando soporte" />
+                <lottie:LottieView Source="welcome-support.json"
+                                   WidthRequest="260"
+                                   HeightRequest="260"
+                                   HorizontalOptions="Center"
+                                   RepeatMode="Infinite"
+                                   AnimationFailed="OnLottieAnimationFailed"
+                                   SemanticProperties.Description="Animación continua de un técnico de soporte con auriculares y laptop"/>
 
                 <Border HorizontalOptions="Center"
                         Padding="12,5"
@@ -83,21 +86,21 @@
                         StrokeThickness="0"
                         StrokeShape="RoundRectangle 16">
                     <HorizontalStackLayout Spacing="6">
-                            <Image WidthRequest="16"
-                                   HeightRequest="16"
-                                   VerticalOptions="Center">
-                                <Image.Source>
-                                    <FontImageSource Glyph="{x:Static icons:FluentIconsFilled.ShieldCheckmark20}"
-                                                     FontFamily="{x:Static icons:FluentIconsFilled.FontFamily}"
-                                                     Size="16"
-                                                     Color="#008A46" />
-                                </Image.Source>
-                            </Image>
+                        <Image WidthRequest="16"
+                               HeightRequest="16"
+                               VerticalOptions="Center">
+                            <Image.Source>
+                                <FontImageSource Glyph="{x:Static icons:FluentIconsFilled.ShieldCheckmark20}"
+                                                 FontFamily="{x:Static icons:FluentIconsFilled.FontFamily}"
+                                                 Size="16"
+                                                 Color="#008A46"/>
+                            </Image.Source>
+                        </Image>
                         <Label Text="Técnicos verificados cerca de ti"
                                FontSize="12"
                                FontAttributes="Bold"
                                TextColor="#008A46"
-                               VerticalOptions="Center" />
+                               VerticalOptions="Center"/>
                     </HorizontalStackLayout>
                 </Border>
 
@@ -109,9 +112,9 @@
                     <Label.FormattedText>
                         <FormattedString>
                             <Span Text="Soluciones técnicas "
-                                  TextColor="#10245C" />
+                                  TextColor="#10245C"/>
                             <Span Text="a un clic"
-                                  TextColor="#155EEF" />
+                                  TextColor="#155EEF"/>
                         </FormattedString>
                     </Label.FormattedText>
                 </Label>
@@ -121,7 +124,7 @@
                        LineHeight="1.35"
                        HorizontalTextAlignment="Center"
                        TextColor="#52658A"
-                       Margin="0,0,0,4" />
+                       Margin="0,0,0,4"/>
             </VerticalStackLayout>
         </ScrollView>
 
@@ -137,12 +140,12 @@
                     FontAttributes="Bold"
                     ContentLayout="Right,8"
                     Command="{Binding StartCommand}"
-                    SemanticProperties.Hint="Muestra información sobre el registro, que estará disponible próximamente">
+                    SemanticProperties.Hint="Abre la selección de perfil de cliente o técnico">
                 <Button.ImageSource>
                     <FontImageSource Glyph="{x:Static icons:FluentIconsFilled.ArrowRight24}"
                                      FontFamily="{x:Static icons:FluentIconsFilled.FontFamily}"
                                      Size="18"
-                                     Color="#FFFFFF" />
+                                     Color="#FFFFFF"/>
                 </Button.ImageSource>
             </Button>
             <Button Text="Iniciar sesión"
@@ -156,7 +159,7 @@
                     FontSize="14"
                     FontAttributes="Bold"
                     Command="{Binding SignInCommand}"
-                    SemanticProperties.Hint="Muestra información sobre el inicio de sesión, que estará disponible próximamente" />
+                    SemanticProperties.Hint="Muestra información sobre el inicio de sesión, que estará disponible próximamente"/>
         </VerticalStackLayout>
     </Grid>
 </ContentPage>

@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:icons="clr-namespace:IconFont.Maui.FluentIcons;assembly=IconFont.Maui.FluentIcons"
+             xmlns:vm="clr-namespace:TecniGo.Fronted.Features.Welcome.ViewModels"
+             x:Class="TecniGo.Fronted.Features.Welcome.Views.ProfileSelectionPage"
+             x:DataType="vm:ProfileSelectionViewModel"
+             Title="Seleccionar perfil"
+             Shell.NavBarIsVisible="False"
+             Background="#FFFFFF">
+
+    <Grid Padding="24,16,24,18"
+          RowDefinitions="Auto,*">
+        <Button Grid.Row="0"
+                AutomationId="BackButton"
+                WidthRequest="40"
+                HeightRequest="40"
+                HorizontalOptions="Start"
+                Padding="0"
+                CornerRadius="14"
+                Background="#F2F4F7"
+                BorderWidth="0"
+                Command="{Binding BackCommand}"
+                SemanticProperties.Description="Volver a la bienvenida">
+            <Button.ImageSource>
+                <FontImageSource Glyph="{x:Static icons:FluentIconsRegular.ChevronLeft24}"
+                                 FontFamily="{x:Static icons:FluentIconsRegular.FontFamily}"
+                                 Size="22"
+                                 Color="#10245C"/>
+            </Button.ImageSource>
+        </Button>
+
+        <ScrollView Grid.Row="1"
+                    VerticalScrollBarVisibility="Never">
+            <VerticalStackLayout Spacing="0"
+                                 Padding="0,28,0,18">
+                <Label Text="BIENVENIDO A TECNIGO"
+                       FontSize="13"
+                       FontAttributes="Bold"
+                       TextColor="#155EEF"
+                       CharacterSpacing="0.5"/>
+
+                <Label Text="¿Cómo deseas usar la plataforma hoy?"
+                       FontSize="27"
+                       FontAttributes="Bold"
+                       LineHeight="1.08"
+                       TextColor="#10245C"
+                       Margin="0,8,0,6"
+                       SemanticProperties.HeadingLevel="Level1"/>
+
+                <Label Text="Selecciona tu perfil para personalizar tu experiencia."
+                       FontSize="14"
+                       LineHeight="1.3"
+                       TextColor="#52658A"
+                       Margin="0,0,0,34"/>
+
+                <Border AutomationId="ClientProfileCard"
+                        MinimumHeightRequest="230"
+                        Padding="22"
+                        Background="#F4F8FF"
+                        Stroke="#A9D0FF"
+                        StrokeThickness="1.5"
+                        StrokeShape="RoundRectangle 28"
+                        SemanticProperties.Description="Soy cliente. Necesito ayuda técnica a domicilio."
+                        SemanticProperties.Hint="Selecciona para ver el registro de cliente">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding SelectClientCommand}"/>
+                    </Border.GestureRecognizers>
+                    <Grid RowDefinitions="Auto,Auto,*"
+                          RowSpacing="18">
+                        <Grid Grid.Row="0"
+                              ColumnDefinitions="Auto,*">
+                            <Border WidthRequest="64"
+                                    HeightRequest="64"
+                                    Background="#2463EB"
+                                    Stroke="#155EEF"
+                                    StrokeThickness="1"
+                                    StrokeShape="RoundRectangle 19">
+                                <Image WidthRequest="30"
+                                       HeightRequest="30"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center">
+                                    <Image.Source>
+                                        <FontImageSource Glyph="{x:Static icons:FluentIconsRegular.Home24}"
+                                                         FontFamily="{x:Static icons:FluentIconsRegular.FontFamily}"
+                                                         Size="30"
+                                                         Color="#FFFFFF"/>
+                                    </Image.Source>
+                                </Image>
+                            </Border>
+                            <Border Grid.Column="1"
+                                    HorizontalOptions="End"
+                                    VerticalOptions="Start"
+                                    Padding="12,7"
+                                    Background="#FFFFFF"
+                                    Stroke="#D5E5FF"
+                                    StrokeThickness="1"
+                                    StrokeShape="RoundRectangle 18">
+                                <Label Text="Solicitar soporte"
+                                       FontSize="12"
+                                       FontAttributes="Bold"
+                                       TextColor="#155EEF"/>
+                            </Border>
+                        </Grid>
+
+                        <Grid Grid.Row="1"
+                              ColumnDefinitions="*,Auto"
+                              ColumnSpacing="10">
+                            <Label Text="Soy cliente"
+                                   FontSize="20"
+                                   FontAttributes="Bold"
+                                   TextColor="#10245C"
+                                   VerticalOptions="Center"/>
+                            <Image Grid.Column="1"
+                                   WidthRequest="24"
+                                   HeightRequest="24"
+                                   VerticalOptions="Center">
+                                <Image.Source>
+                                    <FontImageSource Glyph="{x:Static icons:FluentIconsRegular.ArrowCircleRight24}"
+                                                     FontFamily="{x:Static icons:FluentIconsRegular.FontFamily}"
+                                                     Size="22"
+                                                     Color="#155EEF"/>
+                                </Image.Source>
+                            </Image>
+                        </Grid>
+
+                        <Label Grid.Row="2"
+                               Text="Necesito ayuda técnica a domicilio. Publica tu falla, compara propuestas y sigue al técnico en tiempo real."
+                               FontSize="13"
+                               LineHeight="1.35"
+                               TextColor="#263B61"
+                               VerticalOptions="Start"/>
+                    </Grid>
+                </Border>
+
+                <Border AutomationId="TechnicianProfileCard"
+                        MinimumHeightRequest="230"
+                        Padding="22"
+                        Margin="0,18,0,0"
+                        Background="#192D60"
+                        Stroke="#155EEF"
+                        StrokeThickness="1.5"
+                        StrokeShape="RoundRectangle 28"
+                        SemanticProperties.Description="Soy técnico. Quiero ofrecer mis servicios profesionales."
+                        SemanticProperties.Hint="Selecciona para ver el registro de técnico">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding SelectTechnicianCommand}"/>
+                    </Border.GestureRecognizers>
+                    <Grid RowDefinitions="Auto,Auto,*"
+                          RowSpacing="18">
+                        <Grid Grid.Row="0"
+                              ColumnDefinitions="Auto,*">
+                            <Border WidthRequest="64"
+                                    HeightRequest="64"
+                                    Background="#31436B"
+                                    Stroke="#455A87"
+                                    StrokeThickness="1"
+                                    StrokeShape="RoundRectangle 19">
+                                <Image WidthRequest="30"
+                                       HeightRequest="30"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center">
+                                    <Image.Source>
+                                        <FontImageSource Glyph="{x:Static icons:FluentIconsRegular.Wrench24}"
+                                                         FontFamily="{x:Static icons:FluentIconsRegular.FontFamily}"
+                                                         Size="30"
+                                                         Color="#A8D0FF"/>
+                                    </Image.Source>
+                                </Image>
+                            </Border>
+                            <Border Grid.Column="1"
+                                    HorizontalOptions="End"
+                                    VerticalOptions="Start"
+                                    Padding="12,7"
+                                    Background="#073D49"
+                                    Stroke="#087F8C"
+                                    StrokeThickness="1"
+                                    StrokeShape="RoundRectangle 18">
+                                <Label Text="Genera ingresos"
+                                       FontSize="12"
+                                       FontAttributes="Bold"
+                                       TextColor="#72F3DF"/>
+                            </Border>
+                        </Grid>
+
+                        <Grid Grid.Row="1"
+                              ColumnDefinitions="*,Auto"
+                              ColumnSpacing="10">
+                            <Label Text="Soy técnico"
+                                   FontSize="20"
+                                   FontAttributes="Bold"
+                                   TextColor="#FFFFFF"
+                                   VerticalOptions="Center"/>
+                            <Image Grid.Column="1"
+                                   WidthRequest="24"
+                                   HeightRequest="24"
+                                   VerticalOptions="Center">
+                                <Image.Source>
+                                    <FontImageSource Glyph="{x:Static icons:FluentIconsRegular.ArrowCircleRight24}"
+                                                     FontFamily="{x:Static icons:FluentIconsRegular.FontFamily}"
+                                                     Size="22"
+                                                     Color="#A8D0FF"/>
+                                </Image.Source>
+                            </Image>
+                        </Grid>
+
+                        <Label Grid.Row="2"
+                               Text="Quiero ofrecer mis servicios profesionales, recibir alertas de trabajos cercanos y gestionar mis clientes."
+                               FontSize="13"
+                               LineHeight="1.35"
+                               TextColor="#D6E4FF"
+                               VerticalOptions="Start"/>
+                    </Grid>
+                </Border>
+
+                <Label Text="Puedes alternar entre ambos modos en cualquier momento desde tu perfil."
+                       FontSize="12"
+                       LineHeight="1.25"
+                       HorizontalTextAlignment="Center"
+                       TextColor="#8193B5"
+                       Margin="0,32,0,8"/>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>
