@@ -2,21 +2,38 @@ using TecniGo.Api.Domain.Enums;
 
 namespace TecniGo.Api.Contracts;
 
-public sealed record CreateServiceRequestRequest(
-    Guid ClientId, Guid CategoryId, string Title, string Description, string Address,
-    double Latitude, double Longitude, DateTimeOffset? ScheduledAt, decimal? EstimatedBudget);
+/// <summary>Payload for creating a client-owned service request.</summary>
+public sealed record CreateServiceRequestRequest
+{
+    public required Guid CategoryId { get; init; }
+    public required string Title { get; init; }
+    public required string Description { get; init; }
+    public required string Address { get; init; }
+    public required double Latitude { get; init; }
+    public required double Longitude { get; init; }
+    public DateTimeOffset? ScheduledAt { get; init; }
+    public decimal? EstimatedBudget { get; init; }
+}
 
+/// <summary>Identity and initial state returned for a created request.</summary>
 public sealed record CreateServiceRequestResponse(Guid RequestId, RequestStatus Status, DateTimeOffset CreatedAt);
 
+/// <summary>Nearby request summary that omits precise customer location.</summary>
 public sealed record NearbyRequestItem(
     Guid RequestId, Guid CategoryId, string CategoryName, string Title, string Description,
     decimal? EstimatedBudget,
     DateTimeOffset? ScheduledAt, double DistanceKm, DateTimeOffset CreatedAt);
 
+/// <summary>Nearby service requests and the number returned.</summary>
 public sealed record NearbyRequestsResponse(IReadOnlyList<NearbyRequestItem> Items, int Count);
 
-public sealed record SubmitProposalRequest(Guid TechnicianId, decimal OfferedPrice, string Message, int EstimatedArrivalMinutes);
+/// <summary>Page of service requests owned by the authenticated client.</summary>
+public sealed record RequestListResponse(IReadOnlyList<RequestSummaryResponse> Items, int Page, int PageSize, bool HasMore);
+
+/// <summary>Technician's offer for a service request.</summary>
+public sealed record SubmitProposalRequest(decimal OfferedPrice, string Message, int EstimatedArrivalMinutes);
+/// <summary>Identity and state returned for a submitted proposal.</summary>
 public sealed record SubmitProposalResponse(Guid ProposalId, Guid RequestId, ProposalStatus Status, DateTimeOffset CreatedAt);
-public sealed record AcceptProposalRequest(Guid ClientId);
+/// <summary>Result of accepting a proposal for a service request.</summary>
 public sealed record AcceptProposalResponse(Guid RequestId, Guid ProposalId, Guid TechnicianId, RequestStatus Status);
 

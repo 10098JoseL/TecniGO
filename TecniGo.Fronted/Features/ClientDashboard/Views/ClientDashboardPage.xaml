@@ -1,497 +1,397 @@
-<ContentPage xmlns:icons="clr-namespace:IconFont.Maui.FluentIcons;assembly=IconFont.Maui.FluentIcons"
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:icons="clr-namespace:IconFont.Maui.FluentIcons;assembly=IconFont.Maui.FluentIcons"
              xmlns:vm="clr-namespace:TecniGo.Fronted.Features.ClientDashboard.ViewModels"
              x:Class="TecniGo.Fronted.Features.ClientDashboard.Views.ClientDashboardPage"
              x:DataType="vm:ClientDashboardViewModel"
              Title="Inicio"
              Shell.NavBarIsVisible="False"
-             Background="#F2F4F7">
+             BackgroundColor="#F5F7FA">
 
-    <Grid RowDefinitions="*">
-        <ScrollView Grid.Row="0"
-                    VerticalScrollBarVisibility="Never">
-            <VerticalStackLayout Spacing="0">
+    <ScrollView VerticalScrollBarVisibility="Never">
+        <VerticalStackLayout Spacing="0"
+                Padding="0,0,0,24">
 
-                <Border StrokeShape="RoundRectangle 0,0,20,20"
-                        Background="#FFFFFF"
-                        StrokeThickness="0">
-                    <VerticalStackLayout Padding="18,12,18,16"
-                                         Spacing="12"
-                                         Background="#FFFFFF">
-                        <Grid ColumnDefinitions="*,Auto"
-                              RowDefinitions="Auto,Auto"
-                              ColumnSpacing="10"
-                              RowSpacing="5">
-                            <HorizontalStackLayout Grid.Row="0"
-                                                   Spacing="4"
-                                                   VerticalOptions="Center">
-                                <Image WidthRequest="14"
-                                       HeightRequest="14"
-                                       VerticalOptions="Center">
-                                    <Image.Source>
-                                        <FontImageSource Glyph="{x:Static icons:FluentIconsRegular.Location24}"
-                                                         FontFamily="{x:Static icons:FluentIconsRegular.FontFamily}"
-                                                         Size="14"
-                                                         Color="#155EEF"/>
-                                    </Image.Source>
-                                </Image>
-                                <Label Text="{Binding Location}"
-                                       FontSize="12"
-                                       TextColor="#155EEF"
-                                       VerticalOptions="Center"/>
-                                <Image WidthRequest="12"
-                                       HeightRequest="12"
-                                       VerticalOptions="Center">
-                                    <Image.Source>
-                                        <FontImageSource Glyph="{x:Static icons:FluentIconsRegular.ChevronDown24}"
-                                                         FontFamily="{x:Static icons:FluentIconsRegular.FontFamily}"
-                                                         Size="12"
-                                                         Color="#155EEF"/>
-                                    </Image.Source>
-                                </Image>
-                            </HorizontalStackLayout>
+            <!-- HEADER BLANCO SUPERIOR -->
+            <Border StrokeShape="RoundRectangle 0,0,28,28"
+                    BackgroundColor="#FFFFFF"
+                    StrokeThickness="0"
+                    Padding="20,16,20,22">
+                <Border.Shadow>
+                    <Shadow Brush="#0D10245C"
+                            Offset="0,4"
+                            Radius="12"
+                            Opacity="0.08"/>
+                </Border.Shadow>
 
-                            <Border Grid.Column="1"
-                                    Grid.RowSpan="2"
-                                    WidthRequest="40"
-                                    HeightRequest="40"
-                                    Background="#EAF0F8"
-                                    Stroke="#DCE5F2"
-                                    StrokeThickness="1"
-                                    StrokeShape="RoundRectangle 20"
-                                    VerticalOptions="Center"
-                                    SemanticProperties.Description="Perfil de Carlos">
-                                <Grid>
-                                    <Image WidthRequest="22"
-                                           HeightRequest="22"
-                                           HorizontalOptions="Center"
-                                           VerticalOptions="Center">
-                                        <Image.Source>
-                                            <FontImageSource Glyph="{x:Static icons:FluentIconsRegular.Person24}"
-                                                             FontFamily="{x:Static icons:FluentIconsRegular.FontFamily}"
-                                                             Size="22"
-                                                             Color="#35547C"/>
-                                        </Image.Source>
-                                    </Image>
-                                    <Ellipse WidthRequest="10"
-                                             HeightRequest="10"
-                                             Fill="#13A66B"
-                                             Stroke="#FFFFFF"
-                                             StrokeThickness="1.5"
-                                             HorizontalOptions="End"
-                                             VerticalOptions="End"/>
-                                </Grid>
+                <VerticalStackLayout Spacing="16">
+                    <!-- Ubicación + Saludo + Foto Perfil -->
+                    <Grid ColumnDefinitions="*,Auto"
+                          RowDefinitions="Auto,Auto"
+                          RowSpacing="4">
+
+                        <!-- Ubicación -->
+                        <HorizontalStackLayout Grid.Row="0"
+                                Spacing="5"
+                                VerticalOptions="Center">
+                            <Image WidthRequest="15"
+                                    HeightRequest="15">
+                                <Image.Source>
+                                    <FontImageSource Glyph="{x:Static icons:FluentIconsRegular.Location24}"
+                                                     FontFamily="{x:Static icons:FluentIconsRegular.FontFamily}"
+                                                     Size="15"
+                                                     Color="#1D61F2"/>
+                                </Image.Source>
+                            </Image>
+                            <Label Text="{Binding Location}"
+                                   FontSize="13"
+                                   FontAttributes="Bold"
+                                   TextColor="#1D61F2"
+                                   VerticalOptions="Center"/>
+                            <Image WidthRequest="12"
+                                    HeightRequest="12"
+                                    VerticalOptions="Center">
+                                <Image.Source>
+                                    <FontImageSource Glyph="{x:Static icons:FluentIconsRegular.ChevronDown24}"
+                                                     FontFamily="{x:Static icons:FluentIconsRegular.FontFamily}"
+                                                     Size="12"
+                                                     Color="#1D61F2"/>
+                                </Image.Source>
+                            </Image>
+                        </HorizontalStackLayout>
+
+                        <!-- Saludo -->
+                        <HorizontalStackLayout Grid.Row="1"
+                                Spacing="6"
+                                VerticalOptions="Center">
+                            <Label Text="{Binding CustomerName, StringFormat='Hola, {0}'}"
+                                   FontSize="22"
+                                   FontAttributes="Bold"
+                                   TextColor="#0F1E4A"
+                                   VerticalOptions="Center"/>
+                            <Label Text="👋"
+                                    FontSize="20"
+                                    VerticalOptions="Center"/>
+                        </HorizontalStackLayout>
+
+                        <!-- Avatar con punto verde -->
+                        <Grid Grid.Column="1"
+                                Grid.RowSpan="2"
+                                WidthRequest="46"
+                                HeightRequest="46"
+                                VerticalOptions="Center">
+                            <Border StrokeShape="RoundRectangle 23"
+                                    StrokeThickness="0"
+                                    BackgroundColor="#E2E8F0">
+                                <!-- Cambia Source por {Binding CustomerAvatarUrl} cuando tengas la imagen -->
+                                <Image Source="user_avatar.png"
+                                        Aspect="AspectFill"/>
                             </Border>
-
-                            <HorizontalStackLayout Grid.Row="1"
-                                                   Spacing="5"
-                                                   VerticalOptions="Center">
-                                <Label Text="{Binding CustomerName, StringFormat='Hola, {0}'}"
-                                       FontSize="18"
-                                       FontAttributes="Bold"
-                                       TextColor="#10245C"
-                                       VerticalOptions="Center"/>
-                                <Image WidthRequest="19"
-                                       HeightRequest="19"
-                                       VerticalOptions="Center">
-                                    <Image.Source>
-                                        <FontImageSource Glyph="{x:Static icons:FluentIconsRegular.HandWave24}"
-                                                         FontFamily="{x:Static icons:FluentIconsRegular.FontFamily}"
-                                                         Size="19"
-                                                         Color="#F59E0B"/>
-                                    </Image.Source>
-                                </Image>
-                            </HorizontalStackLayout>
+                            <Ellipse WidthRequest="12"
+                                    HeightRequest="12"
+                                     Fill="#10B981"
+                                     Stroke="#FFFFFF"
+                                     StrokeThickness="2"
+                                     HorizontalOptions="End"
+                                     VerticalOptions="End"/>
                         </Grid>
+                    </Grid>
 
-                        <Border HeightRequest="48"
-                                Padding="4,0"
-                                Background="#F2F3F5"
-                                StrokeThickness="0"
-                                StrokeShape="RoundRectangle 24">
-                            <SearchBar AutomationId="DashboardSearch"
-                                       Text="{Binding SearchText, Mode=TwoWay}"
-                                       Placeholder="¿Qué equipo o servicio necesitas reparar?"
-                                       BackgroundColor="Transparent"
-                                       TextColor="#10245C"
-                                       PlaceholderColor="#7890AE"
-                                       FontSize="14"
-                                       HeightRequest="44"
-                                       SearchCommand="{Binding SearchCommand}"
-                                       SemanticProperties.Hint="La búsqueda estará disponible próximamente"/>
-                        </Border>
+                    <!-- Buscador limpio (Entry en lugar de SearchBar) -->
+                    <Border HeightRequest="48"
+                            Padding="14,0"
+                            BackgroundColor="#F3F4F6"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 24">
+                        <Grid ColumnDefinitions="Auto,*"
+                                ColumnSpacing="10">
+                            <Image WidthRequest="18"
+                                    HeightRequest="18"
+                                    VerticalOptions="Center">
+                                <Image.Source>
+                                    <FontImageSource Glyph="{x:Static icons:FluentIconsRegular.Search24}"
+                                                     FontFamily="{x:Static icons:FluentIconsRegular.FontFamily}"
+                                                     Size="18"
+                                                     Color="#8E9BAE"/>
+                                </Image.Source>
+                            </Image>
+                            <Entry Grid.Column="1"
+                                   Text="{Binding SearchText, Mode=TwoWay}"
+                                   Placeholder="¿Qué equipo o servicio necesitas reparar?"
+                                   PlaceholderColor="#8E9BAE"
+                                   TextColor="#0F1E4A"
+                                   FontSize="13.5"
+                                   BackgroundColor="Transparent"
+                                   ReturnCommand="{Binding SearchCommand}"
+                                   VerticalOptions="Center"/>
+                        </Grid>
+                    </Border>
 
-                        <Border AutomationId="PublishProblemButton"
-                                Padding="12,15"
-                                Background="#2463EB"
-                                Stroke="#155EEF"
-                                StrokeThickness="1"
-                                StrokeShape="RoundRectangle 15"
-                                SemanticProperties.Description="Publicar un problema"
-                                SemanticProperties.Hint="La creación de solicitudes estará disponible próximamente">
-                            <Border.GestureRecognizers>
-                                <TapGestureRecognizer Command="{Binding PublishProblemCommand}"/>
-                            </Border.GestureRecognizers>
-                            <Grid ColumnDefinitions="Auto,*,Auto"
-                                  ColumnSpacing="9">
-                                <Border WidthRequest="30"
-                                        HeightRequest="30"
-                                        Background="#3A78F0"
-                                        Stroke="#6A9BFF"
-                                        StrokeThickness="1"
-                                        StrokeShape="RoundRectangle 15"
+                    <!-- Botón CTA Principal -->
+                    <Border Padding="16,14"
+                            BackgroundColor="#1D61F2"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 18">
+                        <Border.Shadow>
+                            <Shadow Brush="#1D61F2"
+                                    Offset="0,6"
+                                    Radius="14"
+                                    Opacity="0.25"/>
+                        </Border.Shadow>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding PublishProblemCommand}"/>
+                        </Border.GestureRecognizers>
+
+                        <Grid ColumnDefinitions="Auto,*,Auto"
+                                ColumnSpacing="14">
+                            <Border WidthRequest="36"
+                                    HeightRequest="36"
+                                    BackgroundColor="#3B76F6"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 18"
+                                    VerticalOptions="Center">
+                                <Image WidthRequest="20"
+                                        HeightRequest="20"
+                                        HorizontalOptions="Center"
                                         VerticalOptions="Center">
-                                    <Image WidthRequest="18"
-                                           HeightRequest="18"
-                                           HorizontalOptions="Center"
-                                           VerticalOptions="Center">
-                                        <Image.Source>
-                                            <FontImageSource Glyph="{x:Static icons:FluentIconsRegular.Add24}"
-                                                             FontFamily="{x:Static icons:FluentIconsRegular.FontFamily}"
-                                                             Size="18"
-                                                             Color="#FFFFFF"/>
-                                        </Image.Source>
-                                    </Image>
-                                </Border>
-                                <VerticalStackLayout Grid.Column="1"
-                                                     Spacing="1"
-                                                     VerticalOptions="Center">
-                                    <Label Text="Publicar un problema"
-                                           FontSize="14"
-                                           FontAttributes="Bold"
-                                           TextColor="#FFFFFF"/>
-                                    <Label Text="Recibe propuestas en menos de 2 min"
-                                           FontSize="10"
-                                           TextColor="#FFFFFF"/>
-                                </VerticalStackLayout>
-                                <Image Grid.Column="2"
-                                       WidthRequest="20"
-                                       HeightRequest="20"
-                                       VerticalOptions="Center">
                                     <Image.Source>
-                                        <FontImageSource Glyph="{x:Static icons:FluentIconsRegular.ChevronRight24}"
+                                        <FontImageSource Glyph="{x:Static icons:FluentIconsRegular.Add24}"
                                                          FontFamily="{x:Static icons:FluentIconsRegular.FontFamily}"
                                                          Size="20"
                                                          Color="#FFFFFF"/>
                                     </Image.Source>
                                 </Image>
-                            </Grid>
-                        </Border>
-                    </VerticalStackLayout>
-                </Border>
+                            </Border>
 
-                <VerticalStackLayout Margin="18,16,18,20"
-                                     Spacing="16">
-                    <VerticalStackLayout Spacing="9">
-                        <Grid ColumnDefinitions="*,Auto">
-                            <Label Text="SOLICITUD ACTIVA"
-                                   FontSize="12"
+                            <VerticalStackLayout Grid.Column="1"
+                                    Spacing="2"
+                                    VerticalOptions="Center">
+                                <Label Text="Publicar un problema"
+                                       FontSize="15"
+                                       FontAttributes="Bold"
+                                       TextColor="#FFFFFF"/>
+                                <Label Text="Recibe propuestas en menos de 2 min"
+                                       FontSize="11.5"
+                                       TextColor="#DCE7FE"/>
+                            </VerticalStackLayout>
+
+                            <Image Grid.Column="2"
+                                    WidthRequest="20"
+                                    HeightRequest="20"
+                                    VerticalOptions="Center">
+                                <Image.Source>
+                                    <FontImageSource Glyph="{x:Static icons:FluentIconsRegular.ChevronRight24}"
+                                                     FontFamily="{x:Static icons:FluentIconsRegular.FontFamily}"
+                                                     Size="20"
+                                                     Color="#FFFFFF"/>
+                                </Image.Source>
+                            </Image>
+                        </Grid>
+                    </Border>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- CONTENIDO PRINCIPAL -->
+            <VerticalStackLayout Padding="20,20,20,0"
+                    Spacing="22">
+
+                <!-- SECCIÓN: SOLICITUD ACTIVA -->
+                <VerticalStackLayout Spacing="10">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="SOLICITUD ACTIVA"
+                               FontSize="13"
+                               FontAttributes="Bold"
+                               CharacterSpacing="0.5"
+                               TextColor="#0F1E4A"
+                               VerticalOptions="Center"/>
+                        <Border Grid.Column="1"
+                                Padding="12,5"
+                                BackgroundColor="#E6F9F0"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 14">
+                            <Label Text="En curso"
+                                   FontSize="11.5"
                                    FontAttributes="Bold"
-                                   CharacterSpacing="0.5"
-                                   TextColor="#10245C"
-                                   VerticalOptions="Center"/>
-                            <Border Grid.Column="1"
-                                    Padding="11,4"
-                                    Background="#E8FFF5"
-                                    StrokeThickness="0"
-                                    StrokeShape="RoundRectangle 14">
-                                <Label Text="En curso"
+                                   TextColor="#0D9468"/>
+                        </Border>
+                    </Grid>
+
+                    <!-- Tarjeta Azul Oscuro -->
+                    <Border Padding="18"
+                            BackgroundColor="#101F4B"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 22">
+                        <Border.Shadow>
+                            <Shadow Brush="#101F4B"
+                                    Offset="0,8"
+                                    Radius="16"
+                                    Opacity="0.18"/>
+                        </Border.Shadow>
+
+                        <VerticalStackLayout Spacing="14">
+                            <!-- Categoría + Tiempo -->
+                            <Grid ColumnDefinitions="*,Auto"
+                                    ColumnSpacing="8">
+                                <Label Text="{Binding ActiveRequestCategory}"
                                        FontSize="11"
                                        FontAttributes="Bold"
-                                       TextColor="#089766"/>
-                            </Border>
-                        </Grid>
-
-                        <Border AutomationId="ActiveRequestCard"
-                                Padding="13"
-                                Background="#192D60"
-                                Stroke="#10245C"
-                                StrokeThickness="1"
-                                StrokeShape="RoundRectangle 16">
-                            <Grid RowDefinitions="Auto,Auto,1,Auto"
-                                  RowSpacing="7">
-                                <Grid Grid.Row="0"
-                                      ColumnDefinitions="*,Auto"
-                                      ColumnSpacing="8">
-                                    <Label Text="{Binding ActiveRequestCategory}"
-                                           FontSize="10"
+                                       CharacterSpacing="0.4"
+                                       TextColor="#A8B9DC"
+                                       VerticalOptions="Center"/>
+                                <Border Grid.Column="1"
+                                        Padding="12,5"
+                                        BackgroundColor="#1D61F2"
+                                        StrokeThickness="0"
+                                        StrokeShape="RoundRectangle 14">
+                                    <Label Text="4 min"
+                                           FontSize="11.5"
                                            FontAttributes="Bold"
-                                           TextColor="#C6D9FF"
-                                           VerticalOptions="Center"/>
-                                    <Border Grid.Column="1"
-                                            Padding="10,4"
-                                            Background="#2463EB"
-                                            StrokeThickness="0"
-                                            StrokeShape="RoundRectangle 14">
-                                        <Label Text="4 min"
-                                               FontSize="10"
-                                               FontAttributes="Bold"
-                                               TextColor="#FFFFFF"/>
-                                    </Border>
-                                </Grid>
-
-                                <Label Grid.Row="1"
-                                       Text="{Binding ActiveRequestTitle}"
-                                       FontSize="14"
-                                       FontAttributes="Bold"
-                                       LineBreakMode="WordWrap"
-                                       TextColor="#FFFFFF"/>
-
-                                <BoxView Grid.Row="2"
-                                         HeightRequest="1"
-                                         Color="#40517D"/>
-
-                                <Grid Grid.Row="3"
-                                      ColumnDefinitions="Auto,*,Auto"
-                                      ColumnSpacing="7">
-                                    <Border WidthRequest="27"
-                                            HeightRequest="27"
-                                            Background="#DCEBFF"
-                                            Stroke="#FFFFFF"
-                                            StrokeThickness="1"
-                                            StrokeShape="RoundRectangle 14"
-                                            VerticalOptions="Center">
-                                        <Label Text="MM"
-                                               FontSize="9"
-                                               FontAttributes="Bold"
-                                               TextColor="#1B4D91"
-                                               HorizontalTextAlignment="Center"
-                                               VerticalTextAlignment="Center"/>
-                                    </Border>
-                                    <VerticalStackLayout Grid.Column="1"
-                                                         Spacing="1"
-                                                         VerticalOptions="Center">
-                                        <Label Text="{Binding AssignedTechnician}"
-                                               FontSize="11"
-                                               FontAttributes="Bold"
-                                               TextColor="#FFFFFF"/>
-                                        <Label Text="{Binding TechnicianStatus}"
-                                               FontSize="10"
-                                               TextColor="#D6E4FF"/>
-                                    </VerticalStackLayout>
-                                    <HorizontalStackLayout Grid.Column="2"
-                                                           Spacing="3"
-                                                           VerticalOptions="Center">
-                                        <Label Text="Ver mapa"
-                                               FontSize="10"
-                                               FontAttributes="Bold"
-                                               TextColor="#72F3DF"
-                                               VerticalOptions="Center"/>
-                                        <Image WidthRequest="13"
-                                               HeightRequest="13"
-                                               VerticalOptions="Center">
-                                            <Image.Source>
-                                                <FontImageSource Glyph="{x:Static icons:FluentIconsRegular.Location24}"
-                                                                 FontFamily="{x:Static icons:FluentIconsRegular.FontFamily}"
-                                                                 Size="13"
-                                                                 Color="#72F3DF"/>
-                                            </Image.Source>
-                                        </Image>
-                                        <HorizontalStackLayout.GestureRecognizers>
-                                            <TapGestureRecognizer Command="{Binding ViewMapCommand}"/>
-                                        </HorizontalStackLayout.GestureRecognizers>
-                                    </HorizontalStackLayout>
-                                </Grid>
+                                           TextColor="#FFFFFF"/>
+                                </Border>
                             </Grid>
-                        </Border>
-                    </VerticalStackLayout>
 
-                    <VerticalStackLayout Spacing="9">
-                        <Grid ColumnDefinitions="*,Auto">
-                            <Label Text="CATEGORÍAS DE SERVICIOS (12)"
-                                   FontSize="12"
+                            <!-- Título del problema -->
+                            <Label Text="{Binding ActiveRequestTitle}"
+                                   FontSize="16"
                                    FontAttributes="Bold"
-                                   CharacterSpacing="0.3"
-                                   TextColor="#10245C"
-                                   VerticalOptions="Center"/>
-                            <Label Grid.Column="1"
-                                   Text="Elige una"
-                                   FontSize="11"
-                                   TextColor="#155EEF"
-                                   VerticalOptions="Center"/>
-                        </Grid>
+                                   LineHeight="1.25"
+                                   TextColor="#FFFFFF"/>
 
-                        <FlexLayout BindableLayout.ItemsSource="{Binding Categories}"
-                                    Direction="Row"
-                                    Wrap="Wrap"
-                                    JustifyContent="SpaceBetween"
-                                    AlignItems="Start">
-                            <BindableLayout.ItemTemplate>
-                                <DataTemplate x:DataType="vm:ServiceCategory">
-                                    <Border FlexLayout.Basis="31.5%"
-                                            FlexLayout.Grow="0"
-                                            HeightRequest="98"
-                                            Margin="0,0,0,8"
-                                            Padding="6,8"
-                                            Background="#FFFFFF"
-                                            Stroke="#EDF0F5"
-                                            StrokeThickness="1"
-                                            StrokeShape="RoundRectangle 16"
-                                            SemanticProperties.Description="{Binding Name}"
-                                            SemanticProperties.Hint="Selecciona una categoría">
-                                        <Border.GestureRecognizers>
-                                            <TapGestureRecognizer Command="{Binding SelectCommand}"/>
-                                        </Border.GestureRecognizers>
-                                        <Grid RowDefinitions="Auto,*"
-                                              RowSpacing="4">
-                                            <Border WidthRequest="40"
-                                                    HeightRequest="40"
-                                                    Background="{Binding IconBackground}"
-                                                    Stroke="{Binding IconBackground}"
-                                                    StrokeThickness="1"
-                                                    StrokeShape="RoundRectangle 12"
-                                                    HorizontalOptions="Center">
-                                                <Image WidthRequest="24"
-                                                       HeightRequest="24"
-                                                       HorizontalOptions="Center"
-                                                       VerticalOptions="Center">
-                                                    <Image.Source>
-                                                        <FontImageSource Glyph="{Binding Glyph}"
-                                                                         FontFamily="{x:Static icons:FluentIconsRegular.FontFamily}"
-                                                                         Size="24"
-                                                                         Color="{Binding IconColor}"/>
-                                                    </Image.Source>
-                                                </Image>
-                                            </Border>
-                                            <Label Grid.Row="1"
-                                                   Text="{Binding Name}"
-                                                   FontSize="11"
-                                                   MaxLines="2"
-                                                   LineBreakMode="TailTruncation"
-                                                   HorizontalTextAlignment="Center"
-                                                   VerticalTextAlignment="Center"
-                                                   TextColor="#10245C"/>
-                                        </Grid>
-                                    </Border>
-                                </DataTemplate>
-                            </BindableLayout.ItemTemplate>
-                        </FlexLayout>
-                    </VerticalStackLayout>
+                            <!-- Técnico + Ver mapa (Sin línea divisoria) -->
+                            <Grid ColumnDefinitions="Auto,*,Auto"
+                                    ColumnSpacing="10"
+                                    Margin="0,4,0,0">
+                                <Border WidthRequest="36"
+                                        HeightRequest="36"
+                                        StrokeShape="RoundRectangle 18"
+                                        Stroke="#FFFFFF"
+                                        StrokeThickness="1.5"
+                                        BackgroundColor="#DCEBFF">
+                                    <Image Source="tech_avatar.png"
+                                            Aspect="AspectFill"/>
+                                </Border>
 
-                    <VerticalStackLayout Spacing="9">
-                        <Grid ColumnDefinitions="*,Auto">
-                            <Label Text="TÉCNICOS MEJOR CALIFICADOS"
-                                   FontSize="12"
-                                   FontAttributes="Bold"
-                                   CharacterSpacing="0.3"
-                                   TextColor="#10245C"
-                                   VerticalOptions="Center"/>
-                            <Label Grid.Column="1"
-                                   Text="Ver todos"
-                                   FontSize="11"
-                                   TextColor="#155EEF"
-                                   VerticalOptions="Center">
-                                <Label.GestureRecognizers>
-                                    <TapGestureRecognizer Command="{Binding ViewAllTechniciansCommand}"/>
-                                </Label.GestureRecognizers>
-                            </Label>
-                        </Grid>
+                                <VerticalStackLayout Grid.Column="1"
+                                        Spacing="1"
+                                        VerticalOptions="Center">
+                                    <Label Text="{Binding AssignedTechnician}"
+                                           FontSize="13"
+                                           FontAttributes="Bold"
+                                           TextColor="#FFFFFF"/>
+                                    <Label Text="{Binding TechnicianStatus}"
+                                           FontSize="11"
+                                           TextColor="#B0C2E6"/>
+                                </VerticalStackLayout>
 
-                        <VerticalStackLayout BindableLayout.ItemsSource="{Binding TopTechnicians}"
-                                             Spacing="9">
-                            <BindableLayout.ItemTemplate>
-                                <DataTemplate x:DataType="vm:TechnicianSummary">
-                                    <Border Padding="10"
-                                            Background="#FFFFFF"
-                                            Stroke="#EDF0F5"
-                                            StrokeThickness="1"
-                                            StrokeShape="RoundRectangle 17">
-                                        <Grid ColumnDefinitions="Auto,*,Auto"
-                                              ColumnSpacing="8">
-                                            <Grid WidthRequest="52"
-                                                  HeightRequest="52"
-                                                  VerticalOptions="Center">
-                                                <Border Background="{Binding AvatarColor}"
-                                                        Stroke="#E4EAF2"
-                                                        StrokeThickness="1"
-                                                        StrokeShape="RoundRectangle 15">
-                                                    <Label Text="{Binding Initials}"
-                                                           FontSize="13"
-                                                           FontAttributes="Bold"
-                                                           TextColor="#28466F"
-                                                           HorizontalTextAlignment="Center"
-                                                           VerticalTextAlignment="Center"/>
-                                                </Border>
-                                                <Border WidthRequest="15"
-                                                        HeightRequest="15"
-                                                        Background="#FFFFFF"
-                                                        Stroke="#FFFFFF"
-                                                        StrokeThickness="1"
-                                                        StrokeShape="RoundRectangle 8"
-                                                        HorizontalOptions="End"
-                                                        VerticalOptions="End">
-                                                    <Image WidthRequest="12"
-                                                           HeightRequest="12"
-                                                           HorizontalOptions="Center"
-                                                           VerticalOptions="Center">
-                                                        <Image.Source>
-                                                            <FontImageSource Glyph="{x:Static icons:FluentIconsFilled.ShieldCheckmark20}"
-                                                                             FontFamily="{x:Static icons:FluentIconsFilled.FontFamily}"
-                                                                             Size="12"
-                                                                             Color="#155EEF"/>
-                                                        </Image.Source>
-                                                    </Image>
-                                                </Border>
-                                            </Grid>
-
-                                            <VerticalStackLayout Grid.Column="1"
-                                                                 Spacing="3"
-                                                                 VerticalOptions="Center">
-                                                <Label Text="{Binding Name}"
-                                                       FontSize="11"
-                                                       FontAttributes="Bold"
-                                                       TextColor="#10245C"
-                                                       LineBreakMode="TailTruncation"/>
-                                                <Label Text="{Binding Specialty}"
-                                                       FontSize="9"
-                                                       TextColor="#52658A"
-                                                       LineBreakMode="TailTruncation"/>
-                                                <HorizontalStackLayout Spacing="5">
-                                                    <Border Padding="5,2"
-                                                            Background="#EFF6FF"
-                                                            StrokeThickness="0"
-                                                            StrokeShape="RoundRectangle 8">
-                                                        <Label Text="{Binding JobCount}"
-                                                               FontSize="9"
-                                                               TextColor="#155EEF"/>
-                                                    </Border>
-                                                    <Label Text="•"
-                                                           FontSize="9"
-                                                           TextColor="#9AA9BD"
-                                                           VerticalOptions="Center"/>
-                                                    <Label Text="{Binding Distance}"
-                                                           FontSize="9"
-                                                           TextColor="#7890AE"
-                                                           VerticalOptions="Center"/>
-                                                </HorizontalStackLayout>
-                                            </VerticalStackLayout>
-
-                                            <HorizontalStackLayout Grid.Column="2"
-                                                                   Spacing="2"
-                                                                   VerticalOptions="Start">
-                                                <Image WidthRequest="14"
-                                                       HeightRequest="14"
-                                                       VerticalOptions="Center">
-                                                    <Image.Source>
-                                                        <FontImageSource Glyph="{x:Static icons:FluentIconsFilled.Star24}"
-                                                                         FontFamily="{x:Static icons:FluentIconsFilled.FontFamily}"
-                                                                         Size="14"
-                                                                         Color="#F59E0B"/>
-                                                    </Image.Source>
-                                                </Image>
-                                                <Label Text="{Binding Rating}"
-                                                       FontSize="10"
-                                                       FontAttributes="Bold"
-                                                       TextColor="#E98200"
-                                                       VerticalOptions="Center"/>
-                                            </HorizontalStackLayout>
-                                        </Grid>
-                                    </Border>
-                                </DataTemplate>
-                            </BindableLayout.ItemTemplate>
+                                <HorizontalStackLayout Grid.Column="2"
+                                        Spacing="4"
+                                        VerticalOptions="Center">
+                                    <Label Text="Ver mapa"
+                                           FontSize="12"
+                                           FontAttributes="Bold"
+                                           TextColor="#4ADE80"
+                                           VerticalOptions="Center"/>
+                                    <Image WidthRequest="14"
+                                            HeightRequest="14"
+                                            VerticalOptions="Center">
+                                        <Image.Source>
+                                            <FontImageSource Glyph="{x:Static icons:FluentIconsRegular.Send24}"
+                                                             FontFamily="{x:Static icons:FluentIconsRegular.FontFamily}"
+                                                             Size="14"
+                                                             Color="#4ADE80"/>
+                                        </Image.Source>
+                                    </Image>
+                                    <HorizontalStackLayout.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding ViewMapCommand}"/>
+                                    </HorizontalStackLayout.GestureRecognizers>
+                                </HorizontalStackLayout>
+                            </Grid>
                         </VerticalStackLayout>
-                    </VerticalStackLayout>
+                    </Border>
+                </VerticalStackLayout>
+
+                <!-- SECCIÓN: CATEGORÍAS DE SERVICIOS -->
+                <VerticalStackLayout Spacing="12">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="CATEGORÍAS DE SERVICIOS (12)"
+                               FontSize="13"
+                               FontAttributes="Bold"
+                               CharacterSpacing="0.4"
+                               TextColor="#0F1E4A"
+                               VerticalOptions="Center"/>
+                        <Label Grid.Column="1"
+                               Text="Elige una"
+                               FontSize="12"
+                               FontAttributes="Bold"
+                               TextColor="#1D61F2"
+                               VerticalOptions="Center"/>
+                    </Grid>
+
+                    <!-- Grid de 3 columnas exactas -->
+                    <CollectionView ItemsSource="{Binding Categories}"
+                                    SelectionMode="None"
+                                    VerticalScrollBarVisibility="Never">
+                        <CollectionView.ItemsLayout>
+                            <GridItemsLayout Orientation="Vertical"
+                                             Span="3"
+                                             HorizontalItemSpacing="10"
+                                             VerticalItemSpacing="10"/>
+                        </CollectionView.ItemsLayout>
+
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="vm:ServiceCategory">
+                                <Border HeightRequest="108"
+                                        Padding="8,12"
+                                        BackgroundColor="#FFFFFF"
+                                        StrokeThickness="0"
+                                        StrokeShape="RoundRectangle 20">
+                                    <Border.Shadow>
+                                        <Shadow Brush="#0F1E4A"
+                                                Offset="0,3"
+                                                Radius="8"
+                                                Opacity="0.05"/>
+                                    </Border.Shadow>
+                                    <Border.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding SelectCommand}"/>
+                                    </Border.GestureRecognizers>
+
+                                    <VerticalStackLayout Spacing="10"
+                                            VerticalOptions="Center"
+                                            HorizontalOptions="Center">
+                                        <Border WidthRequest="44"
+                                                HeightRequest="44"
+                                                BackgroundColor="{Binding IconBackground}"
+                                                StrokeThickness="0"
+                                                StrokeShape="RoundRectangle 14"
+                                                HorizontalOptions="Center">
+                                            <Image WidthRequest="22"
+                                                   HeightRequest="22"
+                                                   HorizontalOptions="Center"
+                                                   VerticalOptions="Center">
+                                                <Image.Source>
+                                                    <FontImageSource Glyph="{Binding Glyph}"
+                                                                     FontFamily="{x:Static icons:FluentIconsRegular.FontFamily}"
+                                                                     Size="22"
+                                                                     Color="{Binding IconColor}"/>
+                                                </Image.Source>
+                                            </Image>
+                                        </Border>
+
+                                        <Label Text="{Binding Name}"
+                                               FontSize="11.5"
+                                               FontAttributes="Bold"
+                                               MaxLines="2"
+                                               LineBreakMode="TailTruncation"
+                                               HorizontalTextAlignment="Center"
+                                               TextColor="#1E293B"/>
+                                    </VerticalStackLayout>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
                 </VerticalStackLayout>
             </VerticalStackLayout>
-        </ScrollView>
-    </Grid>
+        </VerticalStackLayout>
+    </ScrollView>
 </ContentPage>

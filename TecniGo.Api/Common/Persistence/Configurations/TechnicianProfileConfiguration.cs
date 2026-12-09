@@ -21,6 +21,7 @@ public sealed class TechnicianProfileConfiguration : IEntityTypeConfiguration<Te
         entity.Property(x => x.IsAvailable).HasColumnName("EstaDisponible");
         entity.Property(x => x.CoverageRadiusKm).HasColumnName("RadioCoberturaKm").HasPrecision(7, 2);
         entity.Property(x => x.CurrentLocation).HasColumnName("UbicacionActual").HasColumnType("geography(Point,4326)");
+        entity.Property(x => x.CurrentLocationUpdatedAt).HasColumnName("FechaActualizacionUbicacion");
         entity.Property(x => x.AverageRating).HasColumnName("CalificacionPromedio").HasPrecision(3, 2);
         entity.Property(x => x.CompletedJobsCount).HasColumnName("TrabajosCompletados");
         entity.HasIndex(x => x.CurrentLocation).HasMethod("gist");

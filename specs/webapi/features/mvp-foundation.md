@@ -1,7 +1,7 @@
 # Funcionalidad: base del marketplace y solicitudes de servicio
 
 ## Estado
-Implementada; compilación de la API aprobada. Verificación en ejecución y de la base de datos pendiente.
+Implementación base mantenida; las rutas, identidad y módulos agregados se trazan ahora a [complete-marketplace-api.md](complete-marketplace-api.md). Verificación integrada contra PostgreSQL/PostGIS pendiente.
 
 ## Problema y actores
 Los clientes necesitan publicar problemas de servicios para el hogar. Los técnicos que cumplan los requisitos deben poder encontrar solicitudes abiertas cercanas, enviar una propuesta con precio y recibir la asignación si el cliente la acepta.
@@ -14,7 +14,7 @@ Los clientes necesitan publicar problemas de servicios para el hogar. Los técni
 - Notificar a los clientes y técnicos afectados sobre eventos de propuesta y aceptación mediante SignalR.
 
 ## Fuera de alcance
-- Configuración de políticas de autenticación y autorización, carga y almacenamiento de medios, incorporación de técnicos, cobro de pagos, cálculo de rutas, chat, reseñas y pantallas MAUI. Estos temas requieren especificaciones independientes antes de implementarse.
+- Pagos, cálculo de rutas, notificaciones push y administración de categorías. El resto de los recorridos Web API se especifica en [complete-marketplace-api.md](complete-marketplace-api.md); las pantallas MAUI tienen especificaciones propias.
 
 ## Escenarios de usuario y criterios de aceptación
 1. Dada una solicitud válida de un cliente, cuando se crea, queda guardada en estado `Requested`, las coordenadas se almacenan como geography WGS 84 y se devuelve el identificador generado.
@@ -26,10 +26,10 @@ Los clientes necesitan publicar problemas de servicios para el hogar. Los técni
 7. Cuando se acepta una propuesta, el cliente y el técnico asignado reciben un evento SignalR después de confirmar la transacción de la base de datos.
 
 ## Contratos de API y datos
-- `POST /api/requests`: `clientId`, `categoryId`, `title`, `description`, `address`, `latitude`, `longitude`, `scheduledAt` opcional y `estimatedBudget` opcional.
-- `GET /api/technicians/requests/nearby`: `technicianId`, `latitude`, `longitude`, `radiusKm`, IDs de categorías opcionales y tamaño de página limitado.
-- `POST /api/requests/{requestId:guid}/proposals`: `technicianId`, `offeredPrice`, `message`, `estimatedArrivalMinutes`.
-- `POST /api/requests/{requestId:guid}/proposals/{proposalId:guid}/accept`: `clientId`.
+- `POST /api/requests`: `categoryId`, `title`, `description`, `address`, `latitude`, `longitude`, `scheduledAt` opcional y `estimatedBudget` opcional. El cliente se obtiene del JWT.
+- `GET /api/technicians/requests/nearby`: `latitude`, `longitude`, `radiusKm` y tamaño de página limitado. Técnico y categorías se obtienen del JWT/perfil.
+- `POST /api/requests/{requestId:guid}/proposals`: `offeredPrice`, `message`, `estimatedArrivalMinutes`. El técnico se obtiene del JWT.
+- `POST /api/requests/{requestId:guid}/proposals/{proposalId:guid}/accept`: sin ID de actor en el body; el cliente se obtiene del JWT.
 - Las coordenadas del JSON son valores separados de latitud y longitud; al construir la geometría se usa X=longitud y Y=latitud.
 - El dinero usa valores decimal con dos posiciones fraccionarias. La selección entre USD y PEN está pendiente; inicialmente la persistencia solo almacena el importe.
 
@@ -48,13 +48,13 @@ Los nombres físicos de tablas y columnas, y su mapeo desde EF Core, están docu
 - Se devuelve 404 para recursos inexistentes u ocultos, 409 para conflictos o estados obsoletos y 422 para entradas no válidas.
 
 ## Seguridad y privacidad
-El corte inicial incluye IDs de actores en los contratos de solicitud porque la autenticación está fuera de alcance; esto es andamiaje de desarrollo, no un límite de autorización apto para producción. Antes del despliegue, se deben reemplazar los IDs de actor por claims autenticados y aplicar roles y políticas. No se deben exponer direcciones ni coordenadas precisas de los clientes en resultados amplios para técnicos; la política de precisión antes de una aceptación sigue pendiente.
+Los endpoints requieren JWT y derivan el actor de los claims, según [complete-marketplace-api.md](complete-marketplace-api.md). No se deben exponer direcciones ni coordenadas precisas de los clientes en resultados amplios para técnicos; la dirección queda restringida al cliente propietario y al técnico asignado.
 
 ## Dependencias y preguntas abiertas
 - Definir la moneda admitida y la política de redondeo.
 - Decidir la precisión de las direcciones y coordenadas que se revela antes de aceptar una propuesta.
-- Agregar actores autenticados mediante Identity/JWT y comprobaciones de políticas en una especificación independiente.
-- Configurar cadenas de conexión de producción, migraciones y autenticación de SignalR.
+- Confirmar la moneda comercial antes de presentar importes con símbolo.
+- Configurar cadenas de conexión, secretos JWT, almacenamiento privado y autenticación de SignalR por ambiente.
 
 ## Notas de implementación y trazabilidad
 Las rutas de API y la composición de inyección de dependencias pertenecen a las extensiones de funcionalidades de solicitudes y propuestas, de acuerdo con [la arquitectura de la aplicación](../../architecture.md).

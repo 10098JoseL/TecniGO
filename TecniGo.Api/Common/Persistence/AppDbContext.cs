@@ -13,6 +13,7 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
     public DbSet<RequestPhoto> RequestPhotos => Set<RequestPhoto>();
     public DbSet<Proposal> Proposals => Set<Proposal>();
     public DbSet<Review> Reviews => Set<Review>();
+    public DbSet<ChatMessage> ChatMessages => Set<ChatMessage>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder) => ConfigureModel(modelBuilder);
 

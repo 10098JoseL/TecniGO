@@ -1,27 +1,19 @@
 using System.Data;
-using FluentValidation;
 using Microsoft.EntityFrameworkCore;
 using Npgsql;
 using TecniGo.Api.Common.Persistence;
 using TecniGo.Api.Common.Realtime;
+using TecniGo.Api.Common.Security;
 using TecniGo.Api.Contracts;
 using TecniGo.Api.Domain.Enums;
 
 namespace TecniGo.Api.Features.Proposals;
 
-public sealed class AcceptProposalValidator : AbstractValidator<AcceptProposalRequest>
+public sealed class AcceptProposalHandler(AppDbContext db, CurrentUser currentUser, IMarketplaceNotifier notifier)
 {
-    public AcceptProposalValidator() => RuleFor(x => x.ClientId).NotEmpty();
-}
-
-public sealed class AcceptProposalHandler(AppDbContext db, IValidator<AcceptProposalRequest> validator, IMarketplaceNotifier notifier)
-{
-    public async Task<Result<AcceptProposalResponse>> HandleAsync(Guid requestId, Guid proposalId, AcceptProposalRequest command, CancellationToken ct)
+    public async Task<Result<AcceptProposalResponse>> HandleAsync(Guid requestId, Guid proposalId, CancellationToken ct)
     {
-        var validation = await validator.ValidateAsync(command, ct);
-        if (!validation.IsValid)
-            return Result<AcceptProposalResponse>.Failure("validation_failed", string.Join(" ", validation.Errors.Select(x => x.ErrorMessage)));
-
+        var clientId = currentUser.Id;
         Guid technicianId;
         await using (var transaction = await db.Database.BeginTransactionAsync(IsolationLevel.Serializable, ct))
         {
@@ -30,7 +22,7 @@ public sealed class AcceptProposalHandler(AppDbContext db, IValidator<AcceptProp
                 var request = await db.ServiceRequests.SingleOrDefaultAsync(x => x.Id == requestId, ct);
                 if (request is null)
                     return Result<AcceptProposalResponse>.Failure("request_not_found", "The service request was not found.");
-                if (request.ClientId != command.ClientId)
+                if (request.ClientId != clientId)
                     return Result<AcceptProposalResponse>.Failure("forbidden", "Only the client who created the request can accept a proposal.");
                 if (request.Status != RequestStatus.Requested)
                     return Result<AcceptProposalResponse>.Failure("request_already_assigned", "The request is no longer open.");
@@ -61,7 +53,7 @@ public sealed class AcceptProposalHandler(AppDbContext db, IValidator<AcceptProp
         }
 
         // Notify only after commit so consumers never observe an uncommitted assignment.
-        await notifier.ProposalAcceptedAsync(command.ClientId, technicianId, requestId, ct);
+        await notifier.ProposalAcceptedAsync(clientId, technicianId, requestId, ct);
         return Result<AcceptProposalResponse>.Success(new(requestId, proposalId, technicianId, RequestStatus.Accepted));
     }
 
@@ -82,19 +74,25 @@ public static class AcceptProposalEndpoint
     public static RouteGroupBuilder MapAcceptProposal(this RouteGroupBuilder group)
     {
         group.MapPost("/{requestId:guid}/proposals/{proposalId:guid}/accept", async (
-            Guid requestId, Guid proposalId, AcceptProposalRequest request, AcceptProposalHandler handler, CancellationToken ct) =>
+            Guid requestId, Guid proposalId, AcceptProposalHandler handler, CancellationToken ct) =>
         {
-            var result = await handler.HandleAsync(requestId, proposalId, request, ct);
+            var result = await handler.HandleAsync(requestId, proposalId, ct);
             if (result.IsSuccess) return Results.Ok(result.Value);
             var status = result.Error!.Code switch
             {
-                "validation_failed" => StatusCodes.Status422UnprocessableEntity,
                 "request_not_found" or "proposal_not_found" => StatusCodes.Status404NotFound,
                 "forbidden" => StatusCodes.Status403Forbidden,
                 _ => StatusCodes.Status409Conflict
             };
             return Results.Problem(title: result.Error.Code, detail: result.Error.Message, statusCode: status);
-        }).WithName("AcceptProposal").Produces<AcceptProposalResponse>();
+        })
+        .RequireAuthorization("Client")
+        .WithName("AcceptProposal")
+        .WithSummary("Accept a proposal")
+        .WithDescription("Atomically assigns the technician and rejects competing pending proposals.")
+        .Produces<AcceptProposalResponse>()
+        .ProducesProblem(StatusCodes.Status404NotFound)
+        .ProducesProblem(StatusCodes.Status409Conflict);
 
         return group;
     }

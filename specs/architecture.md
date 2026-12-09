@@ -36,6 +36,6 @@ Aprobada para su adopción incremental.
 
 ## Estado de implementación
 - API: se mantienen los cortes Minimal API alineados con la estructura objetivo; las entidades y enumeraciones actuales están en `Domain`, la persistencia, configuraciones, migraciones y tiempo real están en `Common`, y la composición del host está en `Common/Extensions`.
-- Pendiente hasta que se especifique e implemente: servicios de autenticación y seguridad, chat, almacenamiento de archivos, paneles, actualizaciones de seguimiento, ruta de reseñas y tipos de entidad aún no implementados.
+- Se están implementando los contratos de autenticación, seguridad, chat, almacenamiento privado, paneles, seguimiento y reseñas definidos en [la especificación del Web API completo](webapi/features/complete-marketplace-api.md).
 - Frontend: la pantalla de bienvenida se trasladó a una funcionalidad con modelo de vista e inyección de dependencias; se añadió el andamiaje de carpetas y archivos solicitado para las demás funcionalidades, pero esos marcadores no implementan pantallas ni servicios.
 - Verificación: la compilación de la API pasó tras la migración estructural. La compilación MAUI para Android pasó en la actualización anterior del frontend. Se intentó compilar toda la solución; los destinos iOS y Windows están bloqueados por archivos faltantes en la caché local de paquetes NuGet.

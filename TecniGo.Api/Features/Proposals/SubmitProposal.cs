@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using Npgsql;
 using TecniGo.Api.Common.Persistence;
 using TecniGo.Api.Common.Realtime;
+using TecniGo.Api.Common.Security;
 using TecniGo.Api.Contracts;
 using TecniGo.Api.Domain.Entities;
 using TecniGo.Api.Domain.Enums;
@@ -13,14 +14,13 @@ public sealed class SubmitProposalValidator : AbstractValidator<SubmitProposalRe
 {
     public SubmitProposalValidator()
     {
-        RuleFor(x => x.TechnicianId).NotEmpty();
         RuleFor(x => x.OfferedPrice).GreaterThan(0).LessThanOrEqualTo(9999999999.99m);
         RuleFor(x => x.Message).NotEmpty().Must(x => !string.IsNullOrWhiteSpace(x)).MaximumLength(1000);
         RuleFor(x => x.EstimatedArrivalMinutes).InclusiveBetween(1, 10080);
     }
 }
 
-public sealed class SubmitProposalHandler(AppDbContext db, IValidator<SubmitProposalRequest> validator, IMarketplaceNotifier notifier)
+public sealed class SubmitProposalHandler(AppDbContext db, CurrentUser currentUser, IValidator<SubmitProposalRequest> validator, IMarketplaceNotifier notifier)
 {
     public async Task<Result<SubmitProposalResponse>> HandleAsync(Guid requestId, SubmitProposalRequest command, CancellationToken ct)
     {
@@ -35,14 +35,14 @@ public sealed class SubmitProposalHandler(AppDbContext db, IValidator<SubmitProp
             return Result<SubmitProposalResponse>.Failure("request_closed", "Proposals can only be submitted to open requests.");
 
         var eligible = await db.TechnicianProfiles.AsNoTracking()
-            .AnyAsync(x => x.UserId == command.TechnicianId && x.IsAvailable
+            .AnyAsync(x => x.UserId == currentUser.Id && x.IsAvailable
                 && x.Categories.Any(c => c.CategoryId == request.CategoryId), ct);
         if (!eligible)
             return Result<SubmitProposalResponse>.Failure("technician_not_eligible", "The technician is unavailable or does not serve this category.");
 
         var proposal = new Proposal
         {
-            Id = Guid.NewGuid(), RequestId = requestId, TechnicianId = command.TechnicianId,
+            Id = Guid.NewGuid(), RequestId = requestId, TechnicianId = currentUser.Id,
             OfferedPrice = command.OfferedPrice, Message = command.Message.Trim(),
             EstimatedArrivalMinutes = command.EstimatedArrivalMinutes,
             Status = ProposalStatus.Pending, CreatedAt = DateTimeOffset.UtcNow
@@ -78,7 +78,15 @@ public static class SubmitProposalEndpoint
                 _ => (StatusCodes.Status409Conflict, result.Error.Code, result.Error.Message)
             };
             return Results.Problem(title: code, detail: message, statusCode: status);
-        }).WithName("SubmitProposal").Produces<SubmitProposalResponse>(StatusCodes.Status201Created);
+        })
+        .RequireAuthorization("Technician")
+        .WithName("SubmitProposal")
+        .WithSummary("Submit a proposal for a service request")
+        .WithDescription("Only an available technician serving the request category may submit one proposal.")
+        .Produces<SubmitProposalResponse>(StatusCodes.Status201Created)
+        .ProducesProblem(StatusCodes.Status404NotFound)
+        .ProducesProblem(StatusCodes.Status409Conflict)
+        .ProducesProblem(StatusCodes.Status422UnprocessableEntity);
 
         return group;
     }
@@ -91,7 +99,7 @@ public static class ProposalFeatureExtensions
         services.AddScoped<SubmitProposalHandler>();
         services.AddScoped<IValidator<SubmitProposalRequest>, SubmitProposalValidator>();
         services.AddScoped<AcceptProposalHandler>();
-        services.AddScoped<IValidator<AcceptProposalRequest>, AcceptProposalValidator>();
+        services.AddScoped<GetProposalHandler>();
         return services;
     }
 
@@ -99,6 +107,7 @@ public static class ProposalFeatureExtensions
     {
         endpoints.MapGroup("/api/requests").MapSubmitProposal();
         endpoints.MapGroup("/api/requests").MapAcceptProposal();
+        endpoints.MapGroup("/api/requests").MapGetProposal();
         return endpoints;
     }
 }

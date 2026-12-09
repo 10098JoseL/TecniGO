@@ -62,9 +62,10 @@ TecniGo.Fronted/
 │   │   ├── Models/
 │   │   │   └── ClientDashboardResponse.cs [vacío]
 │   │   ├── ViewModels/
-│   │   │   └── ClientDashboardViewModel.cs [vacío]
+│   │   │   └── ClientDashboardViewModel.cs
 │   │   └── Views/
-│   │       └── ClientDashboardPage.xaml
+│   │       ├── ClientDashboardPage.xaml
+│   │       └── ClientDashboardPage.xaml.cs
 │   ├── Proposals/
 │   │   ├── Models/
 │   │   │   └── ProposalDto.cs [vacío]
@@ -148,16 +149,15 @@ TecniGo.Fronted/
 │       └── app.manifest
 ├── Resources/
 │   ├── AppIcon/
-│   │   ├── appicon.svg
-│   │   └── appiconfg.svg
+│   │   └── appicon.svg
 │   ├── Fonts/
 │   │   ├── OpenSans-Regular.ttf
 │   │   └── OpenSans-Semibold.ttf
-│   ├── Images/
-│   │   └── dotnet_bot.png
+│   ├── Images/ [vacía]
 │   ├── Raw/
 │   │   ├── Animations/ [vacía]
 │   │   ├── AboutAssets.txt
+│   │   ├── tecnigo-logo.json
 │   │   └── welcome-support.json
 │   ├── Splash/
 │   │   └── splash.svg
@@ -208,12 +208,14 @@ TecniGo.Fronted/
 - `Shared/`: componentes reutilizables, convertidores y diccionarios de recursos compartidos.
 - `Services/`: clientes API, autenticación, tiempo real, ubicación, medios, conectividad e integraciones de presentación.
 - `Resources/`: iconos, fuentes, imágenes, animaciones, pantalla de inicio y estilos requeridos por MAUI.
-- `Platforms/`: código y recursos existentes para Android, iOS, Mac Catalyst y Windows.
+- `Platforms/`: Android e iOS son los destinos móviles del proyecto.
 
 ## Estado y alcance
 
 - La pantalla de bienvenida es la funcionalidad frontend implementada; su comportamiento se especifica en [welcome-onboarding.md](features/welcome-onboarding.md).
+- El dashboard de cliente presenta contenido demostrativo; su alcance se especifica en [client-dashboard.md](features/client-dashboard.md).
 - Los archivos C# marcados `[vacío]` son marcadores estructurales sin implementación.
 - Las carpetas y archivos de las demás funcionalidades no implican que sus pantallas, modelos o servicios estén implementados.
 - Se conservan `Resources/Styles/` y `Shared/Styles/`; ambas carpetas existen actualmente.
-- Aunque hay carpetas de plataforma para Android, iOS, Mac Catalyst y Windows, el archivo de proyecto actualmente declara únicamente el destino `net11.0-android`.
+- El proyecto declara los destinos móviles `net11.0-android` y `net11.0-ios` (iOS se agrega fuera de Linux).
+- `Platforms/MacCatalyst/` y `Platforms/Windows/` se conservan como andamiaje heredado, pero no son destinos compilados.

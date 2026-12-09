@@ -2,120 +2,58 @@
 
 ## Convenciones
 
-- Los nombres de carpetas, archivos, tipos y rutas del código se mantienen en inglés para coincidir con los espacios de nombres y contratos actuales.
-- La documentación del equipo está en español.
-- Cada caso de uso vive en un archivo directamente dentro de `TecniGo.Api/Features/<Area>/`. Los casos implementados incluyen su ruta, validación y manejador en ese archivo.
-- Las entidades y enumeraciones del dominio están en `Domain`; la persistencia y las integraciones compartidas están en `Common`.
-- Los archivos marcados como `[vacío]` son marcadores de estructura y aún no implementan funcionalidad.
+- Los nombres de código y contratos HTTP se mantienen en inglés; la documentación del equipo está en español.
+- Cada caso de uso vive en `TecniGo.Api/Features/<Area>/<UseCase>.cs` y reúne ruta Minimal API, validación y manejo de la operación.
+- Entidades y enums están en `Domain`; contratos HTTP en `Contracts`; EF Core, migraciones y servicios de infraestructura en `Common`.
+- La composición global se mantiene en `Program.cs` y `Common/Extensions`; cada área registra sus servicios y rutas en su funcionalidad.
+- El cliente móvil consume HTTP y SignalR y no referencia el ensamblado backend.
+- La especificación [complete-marketplace-api.md](features/complete-marketplace-api.md) define las rutas, roles, privacidad y reglas habilitadas.
 
-## Estructura actual del proyecto
+## Estructura actual
 
 ```text
 TecniGo.Api/
 ├── Program.cs
-├── appsettings.json
-├── appsettings.Development.json
-├── TecniGo.Api.csproj
-├── TecniGo.Api.http
-├── Properties/
-│   └── launchSettings.json
 ├── Contracts/
+│   ├── AuthContracts.cs
 │   ├── MarketplaceContracts.cs
+│   ├── MarketplaceReadContracts.cs
 │   └── Result.cs
 ├── Domain/
-│   ├── Entities/
-│   │   ├── User.cs
-│   │   ├── ServiceCategory.cs
-│   │   ├── TechnicianProfile.cs
-│   │   ├── TechnicianCategory.cs
-│   │   ├── ServiceRequest.cs
-│   │   ├── RequestPhoto.cs
-│   │   ├── Proposal.cs
-│   │   ├── ChatMessage.cs [vacío]
-│   │   └── Review.cs
+│   ├── Constants/AppRoles.cs
 │   ├── Enums/
-│   │   ├── UserRole.cs
-│   │   ├── RequestStatus.cs
-│   │   └── ProposalStatus.cs
-│   └── Constants/
-│       └── AppRoles.cs [vacío]
+│   └── Entities/
 ├── Common/
-│   ├── Exceptions/
-│   │   └── GlobalExceptionHandler.cs [vacío]
+│   ├── Exceptions/GlobalExceptionHandler.cs
 │   ├── Extensions/
-│   │   ├── EndpointExtensions.cs
-│   │   ├── ServiceCollectionExtensions.cs
-│   │   └── ApplicationBuilderExtensions.cs
 │   ├── Persistence/
-│   │   ├── AppDbContext.cs
-│   │   ├── CategorySeed.cs
 │   │   ├── Configurations/
-│   │   │   ├── UserConfiguration.cs
-│   │   │   ├── ServiceCategoryConfiguration.cs
-│   │   │   ├── TechnicianProfileConfiguration.cs
-│   │   │   ├── TechnicianCategoryConfiguration.cs
-│   │   │   ├── ServiceRequestConfiguration.cs
-│   │   │   ├── RequestPhotoConfiguration.cs
-│   │   │   ├── ProposalConfiguration.cs
-│   │   │   ├── ChatMessageConfiguration.cs [vacío]
-│   │   │   └── ReviewConfiguration.cs
 │   │   └── Migrations/
-│   │       ├── 202612070001_InitialMarketplace.cs
-│   │       ├── 202612080001_TraducirNombresDelEsquema.cs
-│   │       ├── AppDbContextModelSnapshot.cs
-│   │       └── InitialMarketplace.sql
 │   ├── Realtime/
-│   │   ├── TrackingHub.cs
-│   │   ├── ChatHub.cs [vacío]
-│   │   ├── IMarketplaceNotifier.cs
-│   │   └── SignalRMarketplaceNotifier.cs
 │   ├── Security/
-│   │   ├── JwtProvider.cs [vacío]
-│   │   ├── CurrentUser.cs [vacío]
-│   │   └── PasswordHasher.cs [vacío]
-│   └── Storage/
-│       └── FileStorageService.cs [vacío]
+│   └── Storage/FileStorageService.cs
 └── Features/
     ├── Auth/
-    │   ├── Login.cs [vacío]
-    │   ├── RegisterClient.cs [vacío]
-    │   └── RegisterTechnician.cs [vacío]
     ├── Categories/
-    │   └── GetCategories.cs [vacío]
     ├── ClientDashboard/
-    │   └── GetClientDashboard.cs [vacío]
     ├── TechnicianDashboard/
-    │   ├── GetTechnicianDashboard.cs [vacío]
-    │   └── ToggleAvailability.cs [vacío]
     ├── Requests/
-    │   ├── CreateRequest.cs
-    │   ├── GetNearbyRequests.cs
-    │   ├── GetRequestDetail.cs [vacío]
-    │   └── GetMyRequests.cs [vacío]
     ├── Proposals/
-    │   ├── SubmitProposal.cs
-    │   └── AcceptProposal.cs
-    ├── Tracking/
-    │   ├── UpdateLocation.cs [vacío]
-    │   └── UpdateServiceStatus.cs [vacío]
-    ├── Chat/
-    │   ├── GetMessages.cs [vacío]
-    │   └── SendMessage.cs [vacío]
     ├── Technicians/
-    │   └── GetTechnicianProfile.cs [vacío]
+    ├── Tracking/
+    ├── Chat/
     └── Reviews/
-        └── CreateReview.cs [vacío]
 ```
 
-Los detalles de la arquitectura están en [architecture.md](../architecture.md). Los casos de uso implementados y sus criterios están en [mvp-foundation.md](./features/mvp-foundation.md).
+Los detalles de arquitectura están en [architecture.md](../architecture.md), el contrato inicial de solicitudes en [mvp-foundation.md](features/mvp-foundation.md), y los recorridos completos en [complete-marketplace-api.md](features/complete-marketplace-api.md).
 
-## Módulos pendientes de implementación
+## Fuera del alcance actual
 
-Los archivos marcados como vacíos son únicamente marcadores para organizar el trabajo: no contienen contratos, reglas ni comportamiento aprobado. Antes de implementarlos se definirán sus especificaciones y criterios de aceptación.
+Pagos, cálculo de rutas, notificaciones push y administración de categorías requieren una especificación independiente antes de añadirse.
 
 ## Estado
 
-- Las enumeraciones de usuario, solicitud y propuesta están separadas en archivos individuales.
-- Las funcionalidades de solicitudes y propuestas implementadas están directamente en sus carpetas de área, sin subcarpetas por operación.
-- Los nombres físicos de tablas y columnas de PostgreSQL están en español; los nombres de C# y los contratos HTTP permanecen en inglés.
-- La lista excluye los directorios generados `bin/` y `obj/`.
+- Las rutas habilitadas usan JWT y derivan el actor autenticado de sus claims.
+- Las tablas y columnas PostgreSQL continúan mapeadas en español; DTOs y nombres C# permanecen en inglés.
+- Las migraciones actualizan el esquema existente y `database/init.sql` conserva el esquema de base nueva.
+- La lista excluye directorios generados `bin/` y `obj/`.

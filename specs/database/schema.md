@@ -16,22 +16,22 @@ Los nombres físicos en español están mapeados en EF Core y en el script de in
 
 | Entidad C# | Tabla PostgreSQL | Columnas |
 | --- | --- | --- |
-| `User` | `Usuarios` | `Id`, `NombreCompleto`, `Correo`, `Telefono`, `Rol`, `UrlAvatar`, `FechaCreacion` |
+| `User` | `Usuarios` | `Id`, `NombreCompleto`, `Correo`, `HashContrasena`, `Telefono`, `Rol`, `UrlAvatar`, `FechaCreacion` |
 | `ServiceCategory` | `CategoriasServicio` | `Id`, `Nombre`, `NombreIcono`, `IdentificadorUrl` |
-| `TechnicianProfile` | `PerfilesTecnicos` | `UsuarioId`, `Biografia`, `AniosExperiencia`, `EstaDisponible`, `RadioCoberturaKm`, `UbicacionActual`, `CalificacionPromedio`, `TrabajosCompletados` |
+| `TechnicianProfile` | `PerfilesTecnicos` | `UsuarioId`, `Biografia`, `AniosExperiencia`, `EstaDisponible`, `RadioCoberturaKm`, `UbicacionActual`, `FechaActualizacionUbicacion`, `CalificacionPromedio`, `TrabajosCompletados` |
 | `TechnicianCategory` | `CategoriasTecnicos` | `TecnicoId`, `CategoriaId` |
 | `ServiceRequest` | `SolicitudesServicio` | `Id`, `ClienteId`, `CategoriaId`, `Titulo`, `Descripcion`, `Direccion`, `Ubicacion`, `FechaProgramada`, `PresupuestoEstimado`, `Estado`, `TecnicoAsignadoId`, `FechaCreacion` |
 | `RequestPhoto` | `FotosSolicitud` | `Id`, `SolicitudId`, `UrlImagen` |
 | `Proposal` | `Propuestas` | `Id`, `SolicitudId`, `TecnicoId`, `PrecioOfertado`, `Mensaje`, `MinutosLlegadaEstimados`, `Estado`, `FechaCreacion` |
 | `Review` | `Resenas` | `Id`, `SolicitudId`, `ClienteId`, `TecnicoId`, `Calificacion`, `Puntualidad`, `Calidad`, `Comentario`, `FechaCreacion` |
-
-`ChatMessage` aún no tiene entidad implementada, columnas definidas ni tabla en el esquema.
+| `ChatMessage` | `MensajesChat` | `Id`, `SolicitudId`, `RemitenteId`, `Texto`, `FechaCreacion` |
 
 ## Reglas de persistencia
 
 - Las ubicaciones se almacenan como `geography(Point,4326)`; al construir un punto se usa X=longitud y Y=latitud.
 - Los importes se almacenan como `numeric(12,2)`.
 - Las categorías iniciales se insertan en `CategoriasServicio`.
+- Las contraseñas se almacenan únicamente como hash PBKDF2; nunca se persiste el texto original.
 - Las claves, restricciones, índices y relaciones deben conservar las invariantes del marketplace descritas en la [especificación del MVP](../webapi/features/mvp-foundation.md).
 
 ## Inicialización y migraciones

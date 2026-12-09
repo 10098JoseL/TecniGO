@@ -5,6 +5,7 @@ CREATE TABLE IF NOT EXISTS "Usuarios" (
     "Id" uuid PRIMARY KEY,
     "NombreCompleto" varchar(160) NOT NULL,
     "Correo" varchar(320) NOT NULL UNIQUE,
+    "HashContrasena" varchar(256) NOT NULL,
     "Telefono" varchar(32),
     "Rol" varchar(24) NOT NULL,
     "UrlAvatar" varchar(2048),
@@ -23,6 +24,7 @@ CREATE TABLE IF NOT EXISTS "PerfilesTecnicos" (
     "EstaDisponible" boolean NOT NULL,
     "RadioCoberturaKm" numeric(7,2) NOT NULL CHECK ("RadioCoberturaKm" > 0 AND "RadioCoberturaKm" <= 500),
     "UbicacionActual" geography(Point,4326),
+    "FechaActualizacionUbicacion" timestamptz,
     "CalificacionPromedio" numeric(3,2) NOT NULL CHECK ("CalificacionPromedio" BETWEEN 0 AND 5),
     "TrabajosCompletados" integer NOT NULL
 );
@@ -77,6 +79,16 @@ CREATE TABLE IF NOT EXISTS "Resenas" (
     "Comentario" varchar(2000),
     "FechaCreacion" timestamptz NOT NULL DEFAULT now()
 );
+CREATE TABLE IF NOT EXISTS "MensajesChat" (
+    "Id" uuid PRIMARY KEY,
+    "SolicitudId" uuid NOT NULL REFERENCES "SolicitudesServicio"("Id") ON DELETE CASCADE,
+    "RemitenteId" uuid NOT NULL REFERENCES "Usuarios"("Id") ON DELETE RESTRICT,
+    "Texto" varchar(2000) NOT NULL,
+    "FechaCreacion" timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS "IX_MensajesChat_SolicitudId_FechaCreacion"
+    ON "MensajesChat" ("SolicitudId", "FechaCreacion");
+CREATE INDEX IF NOT EXISTS "IX_MensajesChat_RemitenteId" ON "MensajesChat" ("RemitenteId");
 
 INSERT INTO "CategoriasServicio" ("Id", "Nombre", "NombreIcono", "IdentificadorUrl") VALUES
 ('00000000-0000-0000-0000-000000000001','Electricidad domiciliaria','bolt','electricidad-domiciliaria'),

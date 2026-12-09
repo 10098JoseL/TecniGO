@@ -2,6 +2,7 @@ using FluentValidation;
 using Microsoft.EntityFrameworkCore;
 using NetTopologySuite;
 using TecniGo.Api.Common.Persistence;
+using TecniGo.Api.Common.Security;
 using TecniGo.Api.Contracts;
 using TecniGo.Api.Domain.Entities;
 using TecniGo.Api.Domain.Enums;
@@ -12,7 +13,6 @@ public sealed class CreateServiceRequestValidator : AbstractValidator<CreateServ
 {
     public CreateServiceRequestValidator()
     {
-        RuleFor(x => x.ClientId).NotEmpty();
         RuleFor(x => x.CategoryId).NotEmpty();
         RuleFor(x => x.Title).NotEmpty().Must(x => !string.IsNullOrWhiteSpace(x)).MinimumLength(5).MaximumLength(120);
         RuleFor(x => x.Description).NotEmpty().Must(x => !string.IsNullOrWhiteSpace(x)).MinimumLength(10).MaximumLength(4000);
@@ -25,17 +25,13 @@ public sealed class CreateServiceRequestValidator : AbstractValidator<CreateServ
     }
 }
 
-public sealed class CreateServiceRequestHandler(AppDbContext db, IValidator<CreateServiceRequestRequest> validator)
+public sealed class CreateServiceRequestHandler(AppDbContext db, CurrentUser currentUser, IValidator<CreateServiceRequestRequest> validator)
 {
     public async Task<Result<CreateServiceRequestResponse>> HandleAsync(CreateServiceRequestRequest command, CancellationToken ct)
     {
         var validation = await validator.ValidateAsync(command, ct);
         if (!validation.IsValid)
             return Result<CreateServiceRequestResponse>.Failure("validation_failed", string.Join(" ", validation.Errors.Select(x => x.ErrorMessage)));
-
-        var clientIsValid = await db.Users.AnyAsync(x => x.Id == command.ClientId && x.Role == UserRole.Client, ct);
-        if (!clientIsValid)
-            return Result<CreateServiceRequestResponse>.Failure("client_not_found", "The client account was not found.");
 
         var categoryExists = await db.ServiceCategories.AnyAsync(x => x.Id == command.CategoryId, ct);
         if (!categoryExists)
@@ -45,7 +41,7 @@ public sealed class CreateServiceRequestHandler(AppDbContext db, IValidator<Crea
         var entity = new ServiceRequest
         {
             Id = Guid.NewGuid(),
-            ClientId = command.ClientId,
+            ClientId = currentUser.Id,
             CategoryId = command.CategoryId,
             Title = command.Title.Trim(),
             Description = command.Description.Trim(),
@@ -75,7 +71,13 @@ public static class CreateRequestEndpoint
 
             var status = result.Error!.Code == "validation_failed" ? StatusCodes.Status422UnprocessableEntity : StatusCodes.Status404NotFound;
             return Results.Problem(title: result.Error.Code, detail: result.Error.Message, statusCode: status);
-        }).WithName("CreateServiceRequest").WithSummary("Create a service request").Produces<CreateServiceRequestResponse>(StatusCodes.Status201Created);
+        })
+        .RequireAuthorization("Client")
+        .WithName("CreateServiceRequest")
+        .WithSummary("Create a service request")
+        .WithDescription("Stores a client request and its WGS 84 point.")
+        .Produces<CreateServiceRequestResponse>(StatusCodes.Status201Created)
+        .ProducesProblem(StatusCodes.Status422UnprocessableEntity);
 
         return group;
     }
@@ -87,6 +89,11 @@ public static class RequestFeatureExtensions
     {
         services.AddScoped<CreateServiceRequestHandler>();
         services.AddScoped<IValidator<CreateServiceRequestRequest>, CreateServiceRequestValidator>();
+        services.AddScoped<GetMyRequestsHandler>();
+        services.AddScoped<IValidator<GetMyRequestsQuery>, GetMyRequestsValidator>();
+        services.AddScoped<GetRequestDetailHandler>();
+        services.AddScoped<CancelRequestHandler>();
+        services.AddScoped<RequestPhotoHandlers>();
         services.AddScoped<GetNearbyRequestsHandler>();
         services.AddScoped<IValidator<GetNearbyRequestsQuery>, GetNearbyRequestsValidator>();
         return services;
@@ -95,6 +102,10 @@ public static class RequestFeatureExtensions
     public static IEndpointRouteBuilder MapRequestEndpoints(this IEndpointRouteBuilder endpoints)
     {
         endpoints.MapGroup("/api/requests").MapCreateServiceRequest();
+        endpoints.MapGroup("/api/requests").MapGetMyRequests();
+        endpoints.MapGroup("/api/requests").MapGetRequestDetail();
+        endpoints.MapGroup("/api/requests").MapCancelRequest();
+        endpoints.MapGroup("/api/requests").MapRequestPhotoEndpoints();
         endpoints.MapGroup("/api/technicians/requests").MapGetNearbyRequests();
         return endpoints;
     }

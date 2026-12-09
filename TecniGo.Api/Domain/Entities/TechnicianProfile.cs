@@ -10,6 +10,7 @@ public sealed class TechnicianProfile
     public bool IsAvailable { get; set; }
     public double CoverageRadiusKm { get; set; }
     public Point? CurrentLocation { get; set; }
+    public DateTimeOffset? CurrentLocationUpdatedAt { get; set; }
     public decimal AverageRating { get; set; }
     public int CompletedJobsCount { get; set; }
     public User User { get; set; } = null!;

@@ -3,17 +3,18 @@ using FluentValidation;
 using Microsoft.EntityFrameworkCore;
 using Npgsql;
 using TecniGo.Api.Common.Persistence;
+using TecniGo.Api.Common.Security;
 using TecniGo.Api.Contracts;
 
 namespace TecniGo.Api.Features.Requests;
 
-public sealed record GetNearbyRequestsQuery(Guid TechnicianId, double Latitude, double Longitude, double RadiusKm, int PageSize = 50);
+/// <summary>Geospatial search parameters for an authenticated technician.</summary>
+public sealed record GetNearbyRequestsQuery(double Latitude, double Longitude, double RadiusKm, int PageSize = 50);
 
 public sealed class GetNearbyRequestsValidator : AbstractValidator<GetNearbyRequestsQuery>
 {
     public GetNearbyRequestsValidator()
     {
-        RuleFor(x => x.TechnicianId).NotEmpty();
         RuleFor(x => x.Latitude).InclusiveBetween(-90, 90).Must(double.IsFinite);
         RuleFor(x => x.Longitude).InclusiveBetween(-180, 180).Must(double.IsFinite);
         RuleFor(x => x.RadiusKm).InclusiveBetween(0.1, 100).Must(double.IsFinite);
@@ -21,7 +22,7 @@ public sealed class GetNearbyRequestsValidator : AbstractValidator<GetNearbyRequ
     }
 }
 
-public sealed class GetNearbyRequestsHandler(AppDbContext db, NpgsqlDataSource dataSource, IValidator<GetNearbyRequestsQuery> validator)
+public sealed class GetNearbyRequestsHandler(AppDbContext db, NpgsqlDataSource dataSource, CurrentUser currentUser, IValidator<GetNearbyRequestsQuery> validator)
 {
     private const string NearbySql = """
         SELECT sr."Id" AS "RequestId", sr."CategoriaId" AS "CategoryId", c."Nombre" AS "CategoryName",
@@ -45,7 +46,7 @@ public sealed class GetNearbyRequestsHandler(AppDbContext db, NpgsqlDataSource d
             return Result<NearbyRequestsResponse>.Failure("validation_failed", string.Join(" ", validation.Errors.Select(x => x.ErrorMessage)));
 
         var profile = await db.TechnicianProfiles.AsNoTracking()
-            .Where(x => x.UserId == query.TechnicianId)
+            .Where(x => x.UserId == currentUser.Id)
             .Select(x => new { x.IsAvailable, x.CoverageRadiusKm })
             .SingleOrDefaultAsync(ct);
         if (profile is null)
@@ -54,7 +55,7 @@ public sealed class GetNearbyRequestsHandler(AppDbContext db, NpgsqlDataSource d
             return Result<NearbyRequestsResponse>.Failure("technician_unavailable", "The technician is not available.");
 
         var categories = await db.TechnicianCategories.AsNoTracking()
-            .Where(x => x.TechnicianId == query.TechnicianId)
+            .Where(x => x.TechnicianId == currentUser.Id)
             .Select(x => x.CategoryId).ToArrayAsync(ct);
         if (categories.Length == 0)
             return Result<NearbyRequestsResponse>.Failure("technician_not_found", "The technician profile or its service categories were not found.");
@@ -84,7 +85,13 @@ public static class GetNearbyRequestsEndpoint
             if (result.IsSuccess) return Results.Ok(result.Value);
             var status = result.Error!.Code == "validation_failed" ? StatusCodes.Status422UnprocessableEntity : StatusCodes.Status404NotFound;
             return Results.Problem(title: result.Error.Code, detail: result.Error.Message, statusCode: status);
-        }).WithName("GetNearbyRequests").WithSummary("Find open requests near a technician").Produces<NearbyRequestsResponse>();
+        })
+        .RequireAuthorization("Technician")
+        .WithName("GetNearbyRequests")
+        .WithSummary("Find open requests near a technician")
+        .WithDescription("Returns eligible requests without exposing exact addresses or coordinates.")
+        .Produces<NearbyRequestsResponse>()
+        .ProducesProblem(StatusCodes.Status422UnprocessableEntity);
 
         return group;
     }
